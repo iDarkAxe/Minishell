@@ -7,8 +7,12 @@ on:
   pull_request: 
   workflow_dispatch:
 
+concurrency:
+  group: norminette-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build:
+  norminette:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
